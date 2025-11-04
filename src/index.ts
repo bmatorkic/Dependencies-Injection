@@ -5,7 +5,7 @@ const ioc = createIoCContainer();
 
 const renderUsers = async () => {
   const usersService = ioc.resolve('users');
-  const users = usersService.getUsers();
+  const users = await usersService.getUsers();
   const listNode = document.getElementById('users-list');
 
   users.forEach((user: User) => {
